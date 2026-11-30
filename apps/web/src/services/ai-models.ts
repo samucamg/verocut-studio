@@ -55,6 +55,7 @@ export const OLLAMA_ORIGINS_HINT =
   "Ollama is running but refused this app's request. Set the OLLAMA_ORIGINS environment variable to * (for example, run: OLLAMA_ORIGINS='*' ollama serve), restart Ollama, then test again.";
 
 export type AIProviderChoiceId =
+  | "groq"
   | "ollama"
   | "anthropic"
   | "openai"
@@ -79,6 +80,28 @@ export interface AIProviderChoice {
 }
 
 export const AI_PROVIDER_CHOICES: readonly AIProviderChoice[] = [
+  {
+    id: "groq",
+    name: "Groq",
+    subtitle: "Free key · very fast",
+    provider: "compatible",
+    baseUrl: "https://api.groq.com/openai/v1",
+    model: "",
+    keyRequired: true,
+    keyUrl: "https://console.groq.com/keys",
+    models: [],
+  },
+  {
+    id: "google",
+    name: "Google",
+    subtitle: "Gemini · free key",
+    provider: "compatible",
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+    model: "",
+    keyRequired: true,
+    keyUrl: "https://aistudio.google.com/apikey",
+    models: [],
+  },
   {
     id: "ollama",
     name: "Local model (Ollama)",
@@ -110,17 +133,6 @@ export const AI_PROVIDER_CHOICES: readonly AIProviderChoice[] = [
     keyRequired: true,
     keyUrl: "https://platform.openai.com/api-keys",
     models: OPENAI_MODELS,
-  },
-  {
-    id: "google",
-    name: "Google",
-    subtitle: "Gemini models",
-    provider: "compatible",
-    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
-    model: "",
-    keyRequired: true,
-    keyUrl: "https://aistudio.google.com/apikey",
-    models: [],
   },
   {
     id: "openrouter",

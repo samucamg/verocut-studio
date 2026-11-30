@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/.turbo
+**/test-results
+**/playwright-report
+.git
+.github
+.i18n-work
+.install.log
+apps/desktop/out
+apps/desktop/release
+*.png
+!apps/**/*.png
+!packages/**/*.png

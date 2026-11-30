@@ -22,6 +22,7 @@ import {
   WHISPER_LANGUAGES,
 } from "./inspector/AutoCaptionPanel";
 import { CaptionStyleCards } from "./inspector/CaptionStyleCards";
+import { defaultCaptionLanguage } from "./inspector/useAutoCaptions";
 import { CaptionWorkspace } from "./CaptionWorkspace";
 import { CaptionQcPanel } from "./CaptionQcPanel";
 import { createCaptionSourceSummarySelector } from "../../services/caption-source";
@@ -100,7 +101,7 @@ export function WorkspaceTextPanel({
   const mobileCaptionsOpen = useEditorWorkspaceStore(s => s.mobileCaptionsOpen);
   const [captionMounted, setCaptionMounted] = useState(tab === "captions" || mobileCaptionsOpen);
   useEffect(() => { if (tab === "captions" || mobileCaptionsOpen) setCaptionMounted(true); }, [tab, mobileCaptionsOpen]);
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState(defaultCaptionLanguage);
   const [captionStyle, setCaptionStyle] = useState("pop-words");
   const [addingLowerThird, setAddingLowerThird] = useState(false);
   const projectId = useProjectStore((s) => s.project.id);

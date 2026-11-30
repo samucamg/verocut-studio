@@ -44,6 +44,26 @@ import { useT } from "@openreel/i18n/react";
 
 const providers = [
   {
+    id: "groq",
+    name: "Groq",
+    subtitle: "Free key · very fast",
+    monogram: "Q",
+    color: "#F55036",
+    provider: "compatible",
+    baseUrl: "https://api.groq.com/openai/v1",
+    model: "",
+  },
+  {
+    id: "google",
+    name: "Google",
+    subtitle: "Gemini · free key",
+    monogram: "G",
+    color: "#5B8DEF",
+    provider: "compatible",
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+    model: "",
+  },
+  {
     id: "anthropic",
     name: "Anthropic",
     subtitle: "Claude models",
@@ -58,16 +78,6 @@ const providers = [
     monogram: "O",
     color: "#E8E9EC",
     provider: "openai",
-  },
-  {
-    id: "google",
-    name: "Google",
-    subtitle: "Gemini models",
-    monogram: "G",
-    color: "#5B8DEF",
-    provider: "compatible",
-    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
-    model: "",
   },
   {
     id: "openrouter",

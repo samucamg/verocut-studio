@@ -1,7 +1,8 @@
 import { Switch, Button, Card, Progress, Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@openreel/ui";
 import { useEffect, useState } from "react";
 import { AlertCircle, Check, ChevronDown, Download, Languages, Loader2, Sparkles } from "@/icons/lucide-compat";
-import { WHISPER_MODELS, isWhisperModelKey } from "../../../workers/whisper-models";
+import { WHISPER_MODELS, isCloudWhisperModel, isWhisperModelKey } from "../../../workers/whisper-models";
+import { GROQ_KEY_URL, getGroqApiKey, setGroqApiKey } from "../../../services/groq-transcription";
 import { CaptionStyleCards } from "./CaptionStyleCards";
 import { useAutoCaptions, CAPTION_STYLE_PRESETS, WHISPER_LANGUAGES, type AutoCaptionControls, type AutoCaptionOptions } from "./useAutoCaptions";
 import { useT } from "@openreel/i18n/react";
@@ -13,11 +14,14 @@ export function AutoCaptionPanel(props: AutoCaptionOptions) {
 }
 export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionControls }) {
   const t = useT();
-  const transcribeLabel = controls.sourceCount > 1 ? `Transcribe ${controls.sourceCount} Clips` : "Transcribe Selected Clip";
+  const transcribeLabel = controls.sourceCount > 1 ? t("Transcribe {count} Clips", { count: controls.sourceCount }) : t("Transcribe Selected Clip");
   const { workerState, isTranscribing, isAdding, mutationBlocked, progress, progressMessage, selectedLanguage, setSelectedLanguage,
     selectedStyle, setSelectedStyle, selectedModel, handleModelChange, handlePrepareModel, handleTranscribe,
     handleAddToTimeline, modelStatus, segments, error, canTranscribe } = controls;
   const [modelOpen, setModelOpen] = useState(false);
+  const cloudModel = isCloudWhisperModel(selectedModel);
+  const [groqKeyDraft, setGroqKeyDraft] = useState(() => getGroqApiKey());
+  const saveGroqKey = () => { setGroqApiKey(groqKeyDraft); controls.refreshCloudKey(); };
   const modelExpanded = modelOpen || workerState === "loading";
   const [segmentPage, setSegmentPage] = useState(1);
   useEffect(() => { setSegmentPage(1); }, [segments]);
@@ -32,7 +36,7 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
           {workerState === "ready" ? <Check size={14} className="shrink-0 text-primary" aria-hidden /> : <Download size={14} className="shrink-0 text-fg-2" aria-hidden />}
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[11px] font-semibold text-fg">{t("Speech model:")} {WHISPER_MODELS[selectedModel].shortLabel}</span>
-            <span className="block truncate text-[9px] text-fg-2">{workerState === "ready" ? t("Ready on this device") : workerState === "loading" ? t("Downloading") : t("Not downloaded yet")}</span>
+            <span className="block truncate text-[9px] text-fg-2">{cloudModel ? (workerState === "ready" ? t("Groq key saved") : t("Needs a free Groq key")) : workerState === "ready" ? t("Ready on this device") : workerState === "loading" ? t("Downloading") : t("Not downloaded yet")}</span>
           </span>
           <ChevronDown size={14} className={`shrink-0 text-fg-2 transition-transform ${modelExpanded ? "rotate-180" : ""}`} aria-hidden />
         </button>
@@ -66,16 +70,36 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
         {workerState === "loading" && (
           <Progress aria-label={t("Caption model download")} value={Number.isFinite(progress) ? Math.max(0, Math.min(100, progress * 100)) : 0} className="h-1.5 bg-bg-2"/>
         )}
-        {workerState === "idle" && (
+        {cloudModel && (
+          <div className="space-y-1.5">
+            <label htmlFor="groq-api-key" className="block text-[10px] text-fg-2">{t("Free Groq API key")}</label>
+            <div className="flex gap-1.5">
+              <input id="groq-api-key" type="password" autoComplete="off" spellCheck={false} value={groqKeyDraft}
+                onChange={event => setGroqKeyDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter") saveGroqKey(); }}
+                placeholder="gsk_…" disabled={isTranscribing || isAdding}
+                className="h-7 min-w-0 flex-1 rounded-[7px] border border-border bg-bg-1 px-2 text-[12px] text-fg outline-none focus-visible:ring-2 focus-visible:ring-ring"/>
+              <Button onClick={saveGroqKey} type="button" disabled={isTranscribing || isAdding} className="inline-flex h-7 items-center rounded-[7px] border border-border bg-bg-2 px-2.5 text-[12px] font-semibold text-fg-2 hover:bg-bg-3 hover:text-fg">
+                {t("Save")}
+              </Button>
+            </div>
+            <a href={GROQ_KEY_URL} target="_blank" rel="noreferrer" className="block text-[10px] text-primary underline">
+              {t("Create a free key at console.groq.com")}
+            </a>
+            <span className="block text-[9px] leading-relaxed text-fg-2">
+              {t("The key stays only in this browser. Audio of the selected clip is sent to Groq for transcription.")}
+            </span>
+          </div>
+        )}
+        {workerState === "idle" && !cloudModel && (
           <Button onClick={handlePrepareModel} type="button" aria-label={(`Download ${WHISPER_MODELS[selectedModel].shortLabel}`).trim() || undefined} className="inline-flex min-w-0 items-center gap-1.5 rounded-[7px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-7 px-2.5 text-[12px] border border-border bg-bg-2 text-fg-2 hover:bg-bg-3 hover:text-fg w-full justify-center">
             <span className="flex h-4 w-4 shrink-0 items-center justify-center">{<Download size={13} aria-hidden />}</span>
             <span className="truncate">{`Download ${WHISPER_MODELS[selectedModel].shortLabel}`}</span>
           </Button>
         )}
-        <span className="text-fg-2 font-normal block text-[9px] leading-relaxed"
+        {!cloudModel && <span className="text-fg-2 font-normal block text-[9px] leading-relaxed"
         >
           {t("Stored in this browser after the first download. Media never leaves your device.")}
-        </span>
+        </span>}
         </div>
       </Card>
 
@@ -89,7 +113,7 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
           </div>
           <Select value={selectedLanguage} onValueChange={setSelectedLanguage} disabled={isTranscribing || isAdding}>
             <SelectTrigger aria-label={t("Caption language")} className="h-7 w-[132px] min-w-0 rounded-[7px] border-border bg-bg-1 px-2.5 text-[12px] font-medium text-fg-2"><SelectValue/></SelectTrigger>
-            <SelectContent>{WHISPER_LANGUAGES.map(language => <SelectItem key={language.code} value={language.code}>{language.name}</SelectItem>)}</SelectContent>
+            <SelectContent>{WHISPER_LANGUAGES.map(language => <SelectItem key={language.code} value={language.code}>{t(language.name)}</SelectItem>)}</SelectContent>
           </Select>
         </div>
         <div className="space-y-1.5">
@@ -149,8 +173,8 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
             <span>{t("Page")} {visibleSegmentPage} {t("of")} {segmentPageCount}</span>
             <Button variant="ghost" size="sm" aria-label={t("Next transcript page")} disabled={visibleSegmentPage === segmentPageCount} onClick={() => setSegmentPage(visibleSegmentPage + 1)}>{t("Next")}</Button>
           </div>}
-          <Button onClick={handleAddToTimeline} type="button" aria-label={(isAdding ? "Adding captions…" : `Add ${segments.length} as Editable Text`).trim() || undefined} disabled={(isAdding || mutationBlocked)} className="inline-flex min-w-0 items-center gap-1.5 rounded-[7px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-7 px-2.5 text-[12px] bg-accent text-accent-fg hover:bg-accent/90 w-full justify-center">
-            <span className="truncate">{isAdding ? t("Adding captions…") : `Add ${segments.length} as Editable Text`}</span>
+          <Button onClick={handleAddToTimeline} type="button" aria-label={(isAdding ? t("Adding captions…") : t("Add {count} as Editable Text", { count: segments.length })).trim() || undefined} disabled={(isAdding || mutationBlocked)} className="inline-flex min-w-0 items-center gap-1.5 rounded-[7px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-7 px-2.5 text-[12px] bg-accent text-accent-fg hover:bg-accent/90 w-full justify-center">
+            <span className="truncate">{isAdding ? t("Adding captions…") : t("Add {count} as Editable Text", { count: segments.length })}</span>
           </Button>
         </div>
       )}

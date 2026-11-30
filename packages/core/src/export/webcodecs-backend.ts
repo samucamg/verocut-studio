@@ -13,6 +13,7 @@ import type { Project } from "../types/project";
 import type { EncoderBackend, SmartRenderMuxer } from "./encoder-backend";
 import { descriptionBytes, parameterSetKey, parseAvcC, prependParameterSets, repairEncoderAvcConfig, type AvcParameterSets } from "./avc-config";
 import { browserAudioCodec } from "./browser-audio-codec";
+import { encoderInitialises } from "./encoder-probe";
 import { getAacEncoderPriming } from "./audio-priming";
 import { DOLBY_VIDEO_DESKTOP_ONLY_REASON, isDolbyFormat } from "./dolby";
 import { applyMp4AudioTiming, applyMovChannelLayout } from "./mp4-audio-timing";
@@ -225,6 +226,17 @@ export class WebCodecsBackend implements EncoderBackend {
       // getFirstEncodableVideoCodec only checks dimensions/bitrate in 1.25.
       // Check the acceleration hint separately before committing to it.
       if (videoCodec && this.mediabunny.canEncodeVideo && !(await this.mediabunny.canEncodeVideo(videoCodec, encodeOptions))) videoCodec = null;
+      // Drivers can report a hardware config as supported and still fail to start it. Try it for
+      // real while there is another preference left to fall back to.
+      if (videoCodec && hardwareAcceleration !== "no-preference" && hardwarePreferences.length > 1
+        && !(await encoderInitialises(this.mediabunny, {
+          codec: videoCodec,
+          bitrate: targetVideoBitrate,
+          keyFrameInterval: settings.keyframeInterval / settings.frameRate,
+          hardwareAcceleration,
+          bitrateMode: settings.bitrateMode === "cbr" ? "constant" : "variable",
+          latencyMode: "quality",
+        }, settings.width, settings.height, settings.frameRate))) videoCodec = null;
       if (videoCodec) {
         selectedHardwareAcceleration = hardwareAcceleration;
         break;

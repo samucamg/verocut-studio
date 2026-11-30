@@ -1,0 +1,9 @@
+# Uso:  docker compose up -d   →  abra http://localhost:8080
+# Atualizar:  docker compose pull && docker compose up -d
+services:
+  verocut:
+    image: samucamg/verocut-studio:latest
+    container_name: verocut-studio
+    ports:
+      - "8080:80"
+    restart: unless-stopped

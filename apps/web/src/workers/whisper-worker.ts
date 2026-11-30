@@ -139,7 +139,8 @@ self.onmessage = async (
 ) => {
   const { requestId, type, audio, language } = event.data;
   configureThreads(event.data.desktop === true);
-  const modelKey = isWhisperModelKey(event.data.model)
+  // Cloud models never run in this worker; fall back to the default local model.
+  const modelKey = isWhisperModelKey(event.data.model) && event.data.model !== "groq"
     ? event.data.model
     : DEFAULT_WHISPER_MODEL;
   try {

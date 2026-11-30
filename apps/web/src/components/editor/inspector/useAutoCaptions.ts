@@ -7,9 +7,11 @@ import { useTimelineStore } from "../../../stores/timeline-store";
 import { useUIStore } from "../../../stores/ui-store";
 import { loadAudioBuffer } from "../../../utils/load-audio-buffer";
 import { audioBufferToWhisperSamples } from "../../../utils/whisper-audio";
-import { DEFAULT_WHISPER_MODEL, WHISPER_MODELS, isWhisperModelKey, type WhisperModelKey } from "../../../workers/whisper-models";
+import { DEFAULT_WHISPER_MODEL, WHISPER_MODELS, isCloudWhisperModel, isWhisperModelKey, type WhisperModelKey } from "../../../workers/whisper-models";
+import { hasGroqApiKey, transcribeWithGroq } from "../../../services/groq-transcription";
 import { isDesktopRenderer } from "../../../workers/whisper-threads";
 import { translateNow } from "@openreel/i18n/translate";
+import { languageStore } from "@openreel/i18n";
 
 export const CAPTION_STYLE_PRESETS = [
   "pop-words",
@@ -35,6 +37,12 @@ export const WHISPER_LANGUAGES = [
   { code: "pl", name: "Polish" },
   { code: "vi", name: "Vietnamese" },
 ] as const;
+
+/** Caption language that matches the interface language (pt-BR UI → Portuguese captions). */
+export function defaultCaptionLanguage(): string {
+  const base = languageStore.getLocale().toLowerCase().split("-")[0];
+  return WHISPER_LANGUAGES.some((language) => language.code === base) ? base : "en";
+}
 
 export interface AutoCaptionOptions {
   clipId?: string;
@@ -67,7 +75,7 @@ interface CaptionOwner {
 }
 interface CaptionTranscriptSegment extends TranscriptionSegment { sourceClipId?: string }
 
-export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, maxWordsPerLine = 5, initialLanguage = "en", initialStyle = "default", initialHighlightWords, initialRemoveFillers = false, referenceStyles = false, onLanguageChange, onStyleChange }: AutoCaptionOptions) {
+export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, maxWordsPerLine = 5, initialLanguage = defaultCaptionLanguage(), initialStyle = "default", initialHighlightWords, initialRemoveFillers = false, referenceStyles = false, onLanguageChange, onStyleChange }: AutoCaptionOptions) {
   const projectId = useProjectStore((state) => state.project.id);
   const project = useProjectStore((state) => state.project);
   const exporting = useUIStore((state) => state.exportState.isExporting);
@@ -92,9 +100,15 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   const [selectedStyle, setSelectedStyle] = useState(initialStyle);
   const referenceTextStyle = referenceStyles ? getReferenceCaptionStyle(selectedStyle, project.settings.height) : undefined;
   const highlightWords = highlightOverride ?? selectedStyle === "pop-words";
+  // With a saved free Groq key, cloud captions are the default (no 760 MB download).
   const [selectedModel, setSelectedModel] = useState<WhisperModelKey>(
-    DEFAULT_WHISPER_MODEL,
+    () => (hasGroqApiKey() ? "groq" : DEFAULT_WHISPER_MODEL),
   );
+  useEffect(() => {
+    if (isCloudWhisperModel(selectedModel) && hasGroqApiKey()) setWorkerState("ready");
+    // Only on mount: later changes go through handleModelChange / refreshCloudKey.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [modelBackends, setModelBackends] = useState<
     Partial<Record<WhisperModelKey, "webgpu" | "wasm">>
   >({});
@@ -119,7 +133,11 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     sources.length && sources.length === requestedCount && !exporting && !operationLocked,
   );
 
+  // Aborts an in-flight Groq request when captions are cancelled or reset.
+  const cloudAbortRef = useRef<AbortController | null>(null);
   const releaseWorker = useCallback(() => {
+    cloudAbortRef.current?.abort();
+    cloudAbortRef.current = null;
     cancelRequest.current?.();
     workerRef.current?.terminate();
     workerRef.current = null;
@@ -308,13 +326,25 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
       setError(null);
       setProgress(0);
       setProgressMessage("");
-      setWorkerState("idle");
+      setWorkerState(isCloudWhisperModel(value) && hasGroqApiKey() ? "ready" : "idle");
     },
     [releaseWorker, selectedModel],
   );
 
+  /** Called by the panel after the user saves or clears the Groq key. */
+  const refreshCloudKey = useCallback(() => {
+    if (!isCloudWhisperModel(selectedModel) || busyRef.current) return;
+    setError(null);
+    setWorkerState(hasGroqApiKey() ? "ready" : "idle");
+  }, [selectedModel]);
+
   const handlePrepareModel = useCallback(async () => {
     if (busyRef.current) return;
+    if (isCloudWhisperModel(selectedModel)) {
+      if (hasGroqApiKey()) setWorkerState("ready");
+      else setError(translateNow("Add your free Groq API key first (console.groq.com/keys)."));
+      return;
+    }
     busyRef.current = true;
     const request = generation.current;
     setError(null);
@@ -331,7 +361,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
         reason instanceof Error ? reason.message : "Model download failed.",
       );
     } finally { if (request === generation.current) busyRef.current = false; }
-  }, [releaseWorker, runWorker]);
+  }, [releaseWorker, runWorker, selectedModel]);
 
   const handleTranscribe = useCallback(async () => {
     if (!canTranscribe || busyRef.current) return;
@@ -402,12 +432,26 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
           sourceEnd,
         );
         setProgress((index + .2) / total);
+        const cloud = isCloudWhisperModel(selectedModel);
         setProgressMessage(
-          workerState === "ready"
+          cloud || workerState === "ready"
             ? `Transcribing with ${WHISPER_MODELS[selectedModel].shortLabel}…`
             : `Downloading ${WHISPER_MODELS[selectedModel].shortLabel}, then transcribing…`,
         );
-        const result = await runWorker("transcribe", samples);
+        let result: { text?: string; chunks?: WorkerChunk[] };
+        if (cloud) {
+          const controller = new AbortController();
+          cloudAbortRef.current = controller;
+          try {
+            result = await transcribeWithGroq(samples, selectedLanguage, (fraction) => {
+              if (request === generation.current) setProgress((index + 0.2 + fraction * 0.8) / total);
+            }, controller.signal);
+          } finally {
+            if (cloudAbortRef.current === controller) cloudAbortRef.current = null;
+          }
+        } else {
+          result = await runWorker("transcribe", samples);
+        }
         if (request !== generation.current) return;
         if (!sourceIsCurrent(owner)) throw new Error("The source clip changed. Generate captions again.");
         const sourceDuration = Math.max(0.1, sourceEnd - sourceStart);
@@ -465,7 +509,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
       if (audioContextRef.current === audioContext) audioContextRef.current = null;
       if (request === generation.current) { busyRef.current = false; setIsTranscribing(false); }
     }
-  }, [canTranscribe, sources, sourceTrackId, sourceLabel, projectId, releaseWorker, runWorker, selectedModel, sourceIsCurrent, workerState]);
+  }, [canTranscribe, sources, sourceTrackId, sourceLabel, projectId, releaseWorker, runWorker, selectedModel, selectedLanguage, sourceIsCurrent, workerState]);
 
   const handleAddToTimeline = useCallback(async () => {
     const owner = ownerRef.current;
@@ -511,6 +555,9 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
 
   const modelStatus = useMemo(() => {
     const model = WHISPER_MODELS[selectedModel];
+    if (isCloudWhisperModel(selectedModel)) {
+      return workerState === "ready" ? `${model.downloadSize} · ${model.description}` : "Paste your free Groq key below to enable";
+    }
     if (workerState === "ready") {
       const backend = modelBackends[selectedModel];
       return `Downloaded and cached${backend ? ` · ${backend === "webgpu" ? "GPU" : "CPU"}` : ""}`;
@@ -523,7 +570,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   return { workerState, isTranscribing, isAdding, progress, progressMessage, selectedLanguage,
     setSelectedLanguage: (value: string) => { if (!busyRef.current) { setSelectedLanguage(value); onLanguageChange?.(value); } },
     selectedStyle, setSelectedStyle: (value: string) => { if (!busyRef.current) { setSelectedStyle(value); onStyleChange?.(value); } },
-    selectedModel, handleModelChange, handlePrepareModel, handleTranscribe, handleAddToTimeline,
+    selectedModel, handleModelChange, handlePrepareModel, handleTranscribe, handleAddToTimeline, refreshCloudKey,
     modelStatus, segments, error, canTranscribe, referenceTextStyle, referenceStyles, highlightWords, setHighlightWords, removeFillers, setRemoveFillers, cancel,
     sourceCount: sources.length,
     sourceName: ownerRef.current

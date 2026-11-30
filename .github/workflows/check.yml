@@ -1,0 +1,25 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile --filter "@openreel/web..."
+      - name: Sem chaves de API no código
+        run: |
+          if grep -rEn "gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9]{32,}" apps packages --include=*.ts --include=*.tsx --include=*.js --include=*.json -l | grep -v node_modules; then
+            echo "Chave de API encontrada no código"; exit 1; fi
+      - run: pnpm check:i18n
+      - run: pnpm --filter @openreel/web typecheck

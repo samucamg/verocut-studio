@@ -1,4 +1,5 @@
-export type WhisperModelKey = "accurate" | "fast";
+export type WhisperModelKey = "accurate" | "fast" | "groq";
+export type LocalWhisperModelKey = Exclude<WhisperModelKey, "groq">;
 
 interface WhisperModelDefinition {
   readonly id: string;
@@ -23,10 +24,26 @@ export const WHISPER_MODELS: Record<WhisperModelKey, WhisperModelDefinition> = {
     downloadSize: "About 100 MB",
     description: "Fastest option for drafts and lower-memory devices",
   },
+  groq: {
+    id: "whisper-large-v3-turbo",
+    label: "Cloud · Groq (free key)",
+    shortLabel: "Groq Cloud",
+    downloadSize: "No download",
+    description: "Free Groq API key; very fast, audio is sent to Groq",
+  },
 };
 
-export const DEFAULT_WHISPER_MODEL: WhisperModelKey = "accurate";
+export const DEFAULT_WHISPER_MODEL: LocalWhisperModelKey = "accurate";
 
 export function isWhisperModelKey(value: unknown): value is WhisperModelKey {
+  return value === "accurate" || value === "fast" || value === "groq";
+}
+
+/** Models that run in the local Whisper worker (downloaded to the browser). */
+export function isLocalWhisperModelKey(value: unknown): value is LocalWhisperModelKey {
   return value === "accurate" || value === "fast";
+}
+
+export function isCloudWhisperModel(value: WhisperModelKey): value is "groq" {
+  return value === "groq";
 }
