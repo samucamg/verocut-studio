@@ -113,3 +113,5 @@ apps/desktop/.cache/
 # VeroCut Studio
 .i18n-work/
 .install.log
+!docs/assets/
+!docs/tutorial/
