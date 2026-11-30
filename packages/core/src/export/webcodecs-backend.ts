@@ -45,6 +45,11 @@ interface WebCodecsBackendOptions {
   clampResolution?: boolean;
 }
 
+function isWebKitBrowser(): boolean {
+  const userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  return /AppleWebKit\//.test(userAgent) && !/(?:Chrome|Chromium|Edg)\//.test(userAgent);
+}
+
 export class WebCodecsBackend implements EncoderBackend {
   readonly requiresWebCodecsClamping: boolean;
   readonly needsFrameThrottling = true;
@@ -214,8 +219,7 @@ export class WebCodecsBackend implements EncoderBackend {
     // WebKit's quality encoder can buffer more frames than its message queue
     // accepts, deadlocking before the first packet. Realtime avoids that queue
     // deadlock; finalization still requires a packet for every submitted frame.
-    const userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent;
-    const isWebKit = /AppleWebKit\//.test(userAgent) && !/(?:Chrome|Chromium|Edg)\//.test(userAgent);
+    const isWebKit = isWebKitBrowser();
     const probeHdr = outputColorForExport(project, settings.hdr)?.bitDepth === 10;
     let selectedHardwareAcceleration: HardwarePreference = "no-preference";
     let videoCodec: VideoCodecName | null = null;
@@ -611,7 +615,8 @@ export class WebCodecsBackend implements EncoderBackend {
           framerate: settings.frameRate,
           hardwareAcceleration,
           bitrateMode: settings.bitrateMode === "cbr" ? "constant" : "variable",
-          latencyMode: "quality",
+          // Same WebKit queue deadlock as the main path: see start().
+          latencyMode: isWebKitBrowser() ? "realtime" : "quality",
           avc: { format: "avc" },
         };
         try {
