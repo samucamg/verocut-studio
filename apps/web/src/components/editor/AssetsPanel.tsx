@@ -1499,7 +1499,7 @@ export const AssetsPanel: React.FC = () => {
               </div>
             </ScrollArea>
             )}
-            <div className="workspace-panel-footer"><span>{mediaItems.length ? `${mediaItems.length} ${mediaItems.length === 1 ? "item" : "items"}${mediaSizeLabel ? ` · ${mediaSizeLabel}` : ""}` : t("No media yet")}</span>{<ShadcnButton variant="ghost" className="p-0 h-auto text-[11px] text-fg-muted" aria-label={t("Sort media")} onClick={cycleNameSort}>{panelSort && panelSort.column !== "name" ? `Sort: ${panelSort.column} ${panelSort.direction === "asc" ? "↑" : "↓"}` : `Sort: ${sortOrder === "none" ? "Recent" : sortOrder === "asc" ? "A–Z" : "Z–A"} ▾`}</ShadcnButton>}</div>
+            <div className="workspace-panel-footer"><span>{mediaItems.length ? `${mediaItems.length} ${mediaItems.length === 1 ? "item" : "items"}${mediaSizeLabel ? ` · ${mediaSizeLabel}` : ""}` : t("No media yet")}</span>{<ShadcnButton variant="ghost" className="p-0 h-auto text-[11px] text-fg-muted" aria-label={t("Sort media")} onClick={cycleNameSort}>{panelSort && panelSort.column !== "name" ? `${t("Sort:")} ${t(panelSort.column)} ${panelSort.direction === "asc" ? "↑" : "↓"}` : `${t("Sort:")} ${sortOrder === "none" ? t("Recent") : sortOrder === "asc" ? "A–Z" : "Z–A"} ▾`}</ShadcnButton>}</div>
             </>}</div>
           </div>
         );

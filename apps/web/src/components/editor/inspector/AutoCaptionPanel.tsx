@@ -63,7 +63,7 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
             </span>
             <span className="text-fg-2 font-normal block text-[9px]"
             >
-              {modelStatus}
+              {t(modelStatus)}
             </span>
           </div>
         </div>

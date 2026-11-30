@@ -35,9 +35,11 @@ function highlightColorFor(style: Partial<TextStyle>): string {
 const StyleCard = memo(function StyleCard({ id, selected, highlightOnHover, disabled, onSelect, referenceStyles }: {
   id: string; selected: boolean; highlightOnHover: boolean; disabled?: boolean; onSelect: () => void; referenceStyles: boolean;
 }) {
+  const t = useT();
+  const sample = t(CAPTION_SAMPLE);
   const [word, setWord] = useState(-1);
   const style = useMemo(() => captionPreviewStyle(id, referenceStyles), [id, referenceStyles]);
-  const words = CAPTION_SAMPLE.split(" ").length;
+  const words = sample.split(" ").length;
   useEffect(() => {
     if (word < 0) return;
     const timer = window.setTimeout(() => setWord((word + 1) % words), 420);
@@ -45,17 +47,17 @@ const StyleCard = memo(function StyleCard({ id, selected, highlightOnHover, disa
   }, [word, words]);
   const lines = useMemo<PreviewLine[]>(
     () => [{
-      text: CAPTION_SAMPLE, style, x: 0.5, y: 0.72, boost: 2.6,
+      text: sample, style, x: 0.5, y: 0.72, boost: 2.6,
       highlight: highlightOnHover && word >= 0 ? { word, color: highlightColorFor(style) } : undefined,
     }],
-    [style, word, highlightOnHover],
+    [sample, style, word, highlightOnHover],
   );
   return (
     <button
       type="button"
       role="radio"
       aria-checked={selected}
-      aria-label={`${captionStyleLabel(id)} caption style`}
+      aria-label={t("{name} caption style", { name: t(captionStyleLabel(id)) })}
       disabled={disabled}
       onClick={onSelect}
       onMouseEnter={() => setWord(0)}
@@ -68,7 +70,7 @@ const StyleCard = memo(function StyleCard({ id, selected, highlightOnHover, disa
       )}
     >
       <span className="block aspect-video w-full overflow-hidden bg-black"><TextPresetPreview lines={lines} /></span>
-      <span className={cn("truncate px-2 py-1 text-[11px] font-medium", selected ? "text-accent" : "text-fg-2")}>{captionStyleLabel(id)}</span>
+      <span className={cn("truncate px-2 py-1 text-[11px] font-medium", selected ? "text-accent" : "text-fg-2")}>{t(captionStyleLabel(id))}</span>
     </button>
   );
 });

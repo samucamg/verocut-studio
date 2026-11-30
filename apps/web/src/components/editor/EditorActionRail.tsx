@@ -55,12 +55,14 @@ export function EditorActionRail() {
     useUIStore.getState().setPanelVisible("agentChat", false);
   };
   const railButton = (
-    label: string,
+    source: string,
     active: boolean,
     onClick: () => void,
     icon: React.ReactNode,
-  ) => (
-    <Tooltip key={label}>
+  ) => {
+    const label = t(source);
+    return (
+    <Tooltip key={source}>
       <TooltipTrigger asChild>
         <Button
           variant="ghost"
@@ -75,7 +77,8 @@ export function EditorActionRail() {
       </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>
     </Tooltip>
-  );
+    );
+  };
   return (
     <TooltipProvider delayDuration={350}>
       <nav

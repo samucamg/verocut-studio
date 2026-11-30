@@ -556,7 +556,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   const modelStatus = useMemo(() => {
     const model = WHISPER_MODELS[selectedModel];
     if (isCloudWhisperModel(selectedModel)) {
-      return workerState === "ready" ? `${model.downloadSize} · ${model.description}` : "Paste your free Groq key below to enable";
+      return workerState === "ready" ? model.description : "Paste your free Groq key below to enable";
     }
     if (workerState === "ready") {
       const backend = modelBackends[selectedModel];
