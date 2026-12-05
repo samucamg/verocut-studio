@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <radialGradient id="scBgGlow" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#111029" />
+      <stop offset="60%" stop-color="#060912" />
+      <stop offset="100%" stop-color="#03050a" />
+    </radialGradient>
+    <linearGradient id="scCyanPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="scCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(20, 24, 42, 0.88)" />
+      <stop offset="100%" stop-color="rgba(11, 14, 25, 0.96)" />
+    </linearGradient>
+    <linearGradient id="voiceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="silenceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(239, 68, 68, 0.25)" />
+      <stop offset="100%" stop-color="rgba(185, 28, 28, 0.4)" />
+    </linearGradient>
+    <linearGradient id="laserGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="50%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#00E5FF" />
+    </linearGradient>
+    <filter id="laserGlow" x="-30%" y="-10%" width="160%" height="120%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes laserSweep {
+      0% { transform: translateX(0px); opacity: 0; }
+      10% { opacity: 1; }
+      85% { opacity: 1; }
+      95%, 100% { transform: translateX(560px); opacity: 0; }
+    }
+    @keyframes rippleArrows {
+      0%, 100% { transform: translateX(0px); opacity: 0.6; }
+      50% { transform: translateX(-6px); opacity: 1; }
+    }
+    @keyframes silencePulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.9; }
+    }
+    @keyframes badgePulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.4)); }
+      50% { filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.8)); }
+    }
+
+    .anim-laser { animation: laserSweep 5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-ripple { animation: rippleArrows 1.6s ease-in-out infinite; }
+    .anim-silence { animation: silencePulse 2.2s ease-in-out infinite; }
+    .anim-badge { animation: badgePulse 2s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-laser, .anim-ripple, .anim-silence, .anim-badge { animation: none !important; }
+    }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="540" fill="url(#scBgGlow)" />
+
+  <!-- macOS Window Frame -->
+  <rect x="25" y="25" width="910" height="490" rx="14" fill="#080D18" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+
+  <!-- Window Header -->
+  <path d="M 25,39 A 14,14 0 0,1 39,25 L 921,25 A 14,14 0 0,1 935,39 L 935,68 L 25,68 Z" fill="#101426" />
+  <line x1="25" y1="68" x2="935" y2="68" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <!-- Traffic Dots -->
+  <circle cx="50" cy="46" r="6" fill="#ff5f57" />
+  <circle cx="70" cy="46" r="6" fill="#febc2e" />
+  <circle cx="90" cy="46" r="6" fill="#28c840" />
+
+  <!-- Window Title -->
+  <text x="480" y="51" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0.05em">
+    verocut-studio — Detecção Inteligente de Silêncio &amp; Auto-Ripple Delete
+  </text>
+
+  <!-- Top Metrics Bar -->
+  <g transform="translate(45, 82)">
+    <rect width="870" height="50" rx="10" fill="url(#scCardGrad)" stroke="rgba(244, 63, 94, 0.25)" stroke-width="1" />
+    
+    <g transform="translate(18, 12)">
+      <text x="0" y="14" fill="#64748B" font-family="'Inter', sans-serif" font-size="10" font-weight="600">DURAÇÃO ORIGINAL</text>
+      <text x="0" y="30" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">03:42.00</text>
+    </g>
+
+    <line x1="160" y1="10" x2="160" y2="40" stroke="rgba(255,255,255,0.08)" />
+
+    <g transform="translate(180, 12)">
+      <text x="0" y="14" fill="#EF4444" font-family="'Inter', sans-serif" font-size="10" font-weight="700">SILÊNCIO PURGADO</text>
+      <text x="0" y="30" fill="#F43F5E" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">-58.4s (-26%)</text>
+    </g>
+
+    <line x1="330" y1="10" x2="330" y2="40" stroke="rgba(255,255,255,0.08)" />
+
+    <g transform="translate(350, 12)">
+      <text x="0" y="14" fill="#10B981" font-family="'Inter', sans-serif" font-size="10" font-weight="700">DURAÇÃO FINAL ESTIMADA</text>
+      <text x="0" y="30" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">02:43.60</text>
+    </g>
+
+    <line x1="530" y1="10" x2="530" y2="40" stroke="rgba(255,255,255,0.08)" />
+
+    <g transform="translate(550, 12)">
+      <text x="0" y="14" fill="#64748B" font-family="'Inter', sans-serif" font-size="10" font-weight="600">LIMIAR DE ENERGIA (RMS)</text>
+      <text x="0" y="30" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="800">-38.0 dBFS</text>
+    </g>
+
+    <line x1="710" y1="10" x2="710" y2="40" stroke="rgba(255,255,255,0.08)" />
+
+    <!-- Mode Badge -->
+    <g transform="translate(730, 11)">
+      <g class="anim-badge">
+        <rect width="122" height="28" rx="6" fill="rgba(244, 63, 94, 0.16)" stroke="#F43F5E" stroke-width="1.2" />
+        <text x="61" y="18" fill="#F43F5E" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800" text-anchor="middle">LASER RIPPLE ATIVO</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Middle Main Panel: Audio Waveform with Silence Detection -->
+  <g transform="translate(45, 146)">
+    <rect width="870" height="210" rx="12" fill="url(#scCardGrad)" stroke="rgba(148, 163, 184, 0.16)" stroke-width="1" />
+    <path d="M 0,12 A 12,12 0 0,1 12,0 L 858,0 A 12,12 0 0,1 870,12 L 870,36 L 0,36 Z" fill="rgba(255,255,255,0.03)" />
+    
+    <text x="18" y="23" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">DETECTOR DE FORMA DE ONDA &amp; GAPS DETECTADOS</text>
+    <text x="730" y="23" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="9">Padding: ±120ms anti-clique</text>
+
+    <!-- Threshold Guide Line (-38dB) -->
+    <line x1="30" y1="120" x2="840" y2="120" stroke="rgba(245, 158, 11, 0.45)" stroke-width="1" stroke-dasharray="4,4" />
+    <rect x="760" y="112" width="80" height="16" rx="3" fill="#060912" stroke="rgba(245, 158, 11, 0.6)" stroke-width="1" />
+    <text x="800" y="123" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" text-anchor="middle">Limiar -38 dB</text>
+
+    <!-- CLIP 1: Active Speech -->
+    <g transform="translate(30, 50)">
+      <rect width="180" height="135" rx="8" fill="url(#voiceGrad)" opacity="0.85" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+      <text x="14" y="22" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="10" font-weight="700">Fala 01: Introdução</text>
+      <!-- Active wave -->
+      <path d="M 14,80 L 26,45 L 38,105 L 50,40 L 62,110 L 74,52 L 86,98 L 98,42 L 110,102 L 122,56 L 134,92 L 146,60 L 158,84 L 170,80"
+            stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <rect x="14" y="106" width="70" height="18" rx="4" fill="rgba(0,0,0,0.4)" />
+      <text x="49" y="118" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" text-anchor="middle">CONSERVADO</text>
+    </g>
+
+    <!-- SILENCE GAP 1 (Marked for deletion) -->
+    <g transform="translate(216, 50)">
+      <g class="anim-silence">
+        <rect width="90" height="135" rx="6" fill="url(#silenceGrad)" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="5,5" />
+        <line x1="20" y1="80" x2="70" y2="80" stroke="#EF4444" stroke-width="1.5" />
+        <text x="45" y="42" fill="#F87171" font-family="'Inter', sans-serif" font-size="9" font-weight="700" text-anchor="middle">SILÊNCIO</text>
+        <text x="45" y="56" fill="#FCA5A5" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">1.84s</text>
+        <text x="45" y="118" fill="#EF4444" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="800" text-anchor="middle">✕ REMOVER</text>
+      </g>
+    </g>
+
+    <!-- CLIP 2: Active Speech -->
+    <g transform="translate(312, 50)">
+      <rect width="210" height="135" rx="8" fill="url(#voiceGrad)" opacity="0.85" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+      <text x="14" y="22" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="10" font-weight="700">Fala 02: Demonstração Técnica</text>
+      <!-- Active wave -->
+      <path d="M 14,80 L 28,35 L 42,115 L 56,38 L 70,118 L 84,48 L 98,108 L 112,42 L 126,112 L 140,50 L 154,102 L 168,54 L 182,90 L 196,80"
+            stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <rect x="14" y="106" width="70" height="18" rx="4" fill="rgba(0,0,0,0.4)" />
+      <text x="49" y="118" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" text-anchor="middle">CONSERVADO</text>
+    </g>
+
+    <!-- SILENCE GAP 2 (Marked for deletion) -->
+    <g transform="translate(528, 50)">
+      <g class="anim-silence">
+        <rect width="110" height="135" rx="6" fill="url(#silenceGrad)" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="5,5" />
+        <line x1="25" y1="80" x2="85" y2="80" stroke="#EF4444" stroke-width="1.5" />
+        <text x="55" y="42" fill="#F87171" font-family="'Inter', sans-serif" font-size="9" font-weight="700" text-anchor="middle">PAUSA LONGA</text>
+        <text x="55" y="56" fill="#FCA5A5" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">3.40s</text>
+        <text x="55" y="118" fill="#EF4444" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="800" text-anchor="middle">✕ REMOVER</text>
+      </g>
+    </g>
+
+    <!-- CLIP 3: Active Speech -->
+    <g transform="translate(644, 50)">
+      <rect width="196" height="135" rx="8" fill="url(#voiceGrad)" opacity="0.85" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+      <text x="14" y="22" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="10" font-weight="700">Fala 03: Conclusão &amp; Export</text>
+      <path d="M 14,80 L 26,48 L 38,102 L 50,44 L 62,108 L 74,56 L 86,96 L 98,46 L 110,104 L 122,60 L 134,88 L 146,64 L 158,82 L 170,80"
+            stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <rect x="14" y="106" width="70" height="18" rx="4" fill="rgba(0,0,0,0.4)" />
+      <text x="49" y="118" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" text-anchor="middle">CONSERVADO</text>
+    </g>
+
+    <!-- RIPPLE MAGNETIC ARROWS (Shows gap closing automatically) -->
+    <g transform="translate(245, 110)">
+      <g class="anim-ripple">
+        <path d="M 0,0 L -12,-8 L -12,-3 L -24,-3 L -24,3 L -12,3 L -12,8 Z" fill="#00E5FF" filter="url(#laserGlow)" />
+      </g>
+    </g>
+    <g transform="translate(565, 110)">
+      <g class="anim-ripple">
+        <path d="M 0,0 L -12,-8 L -12,-3 L -24,-3 L -24,3 L -12,3 L -12,8 Z" fill="#00E5FF" filter="url(#laserGlow)" />
+      </g>
+    </g>
+
+    <!-- CUTTING LASER (Safely nested for XML & CSS animation) -->
+    <g transform="translate(180, 44)">
+      <g class="anim-laser">
+        <line x1="0" y1="0" x2="0" y2="148" stroke="url(#laserGrad)" stroke-width="3" filter="url(#laserGlow)" />
+        <circle cx="0" cy="74" r="5" fill="#FFFFFF" />
+        <circle cx="0" cy="74" r="10" fill="none" stroke="#F43F5E" stroke-width="1.5" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Bottom 3 Feature Cards -->
+  <g transform="translate(45, 370)">
+    <!-- Card 1 -->
+    <g transform="translate(0, 0)">
+      <rect width="278" height="120" rx="10" fill="url(#scCardGrad)" stroke="rgba(148, 163, 184, 0.16)" stroke-width="1" />
+      <circle cx="28" cy="28" r="14" fill="rgba(244, 63, 94, 0.15)" />
+      <text x="28" y="33" fill="#F43F5E" font-family="'Inter', sans-serif" font-size="12" font-weight="800" text-anchor="middle">✂</text>
+      <text x="52" y="26" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">Auto-Remoção Instantânea</text>
+      <text x="52" y="38" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8">PROCESSAMENTO 100% LOCAL</text>
+      <text x="16" y="66" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9">
+        Varre todo o buffer PCM de áudio via Web Audio API em menos de 800ms para 1 hora de vídeo.
+      </text>
+      <text x="16" y="98" fill="#00E5FF" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">
+        ✓ Zero latência · Zero upload de mídia
+      </text>
+    </g>
+
+    <!-- Card 2 -->
+    <g transform="translate(296, 0)">
+      <rect width="278" height="120" rx="10" fill="url(#scCardGrad)" stroke="rgba(148, 163, 184, 0.16)" stroke-width="1" />
+      <circle cx="28" cy="28" r="14" fill="rgba(0, 229, 255, 0.15)" />
+      <text x="28" y="33" fill="#00E5FF" font-family="'Inter', sans-serif" font-size="12" font-weight="800" text-anchor="middle">⇥</text>
+      <text x="52" y="26" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">Ripple Delete Magnético</text>
+      <text x="52" y="38" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8">SNAP AUTOMÁTICO DE TRACKS</text>
+      <text x="16" y="66" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9">
+        Ao cortar os silêncios, todos os clipes subsequentes em V1, V2, A1 e Legendas avançam em uníssono.
+      </text>
+      <text x="16" y="98" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">
+        ✓ Sincronia labial 100% garantida
+      </text>
+    </g>
+
+    <!-- Card 3 -->
+    <g transform="translate(592, 0)">
+      <rect width="278" height="120" rx="10" fill="url(#scCardGrad)" stroke="rgba(148, 163, 184, 0.16)" stroke-width="1" />
+      <circle cx="28" cy="28" r="14" fill="rgba(16, 185, 129, 0.15)" />
+      <text x="28" y="33" fill="#10B981" font-family="'Inter', sans-serif" font-size="12" font-weight="800" text-anchor="middle">🛡</text>
+      <text x="52" y="26" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">Crossfade &amp; Anti-Clique</text>
+      <text x="52" y="38" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8">CURVAS EQUAL-POWER S-CURVE</text>
+      <text x="16" y="66" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="9">
+        Aplica micro-fade de 8ms na junção dos cortes de áudio para eliminar ruídos de chaveamento DC.
+      </text>
+      <text x="16" y="98" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">
+        ✓ Áudio limpo com padrão de estúdio
+      </text>
+    </g>
+  </g>
+</svg>

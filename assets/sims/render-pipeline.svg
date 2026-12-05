@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <radialGradient id="rpBgGlow" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#0c182c" />
+      <stop offset="60%" stop-color="#060912" />
+      <stop offset="100%" stop-color="#020407" />
+    </radialGradient>
+    <linearGradient id="rpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="rpCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(18, 26, 46, 0.9)" />
+      <stop offset="100%" stop-color="rgba(10, 15, 28, 0.96)" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="60%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <filter id="rpGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes moveChunk1 {
+      0% { width: 10px; }
+      100% { width: 195px; }
+    }
+    @keyframes moveChunk2 {
+      0% { width: 35px; }
+      100% { width: 195px; }
+    }
+    @keyframes moveChunk3 {
+      0% { width: 60px; }
+      100% { width: 195px; }
+    }
+    @keyframes moveChunk4 {
+      0% { width: 20px; }
+      100% { width: 195px; }
+    }
+    @keyframes packetFlow {
+      0% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(110px); opacity: 0; }
+    }
+    @keyframes lufsPulse {
+      0%, 100% { transform: scaleX(0.92); }
+      50% { transform: scaleX(1); }
+    }
+
+    .anim-bar-1 { animation: moveChunk1 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-bar-2 { animation: moveChunk2 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-bar-3 { animation: moveChunk3 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-bar-4 { animation: moveChunk4 4.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-flow { animation: packetFlow 2.8s linear infinite; }
+    .anim-lufs { animation: lufsPulse 1.5s ease-in-out infinite; transform-origin: 0px 0px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-bar-1, .anim-bar-2, .anim-bar-3, .anim-bar-4, .anim-flow, .anim-lufs { animation: none !important; }
+    }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="540" fill="url(#rpBgGlow)" />
+
+  <!-- macOS Window Frame -->
+  <rect x="25" y="25" width="910" height="490" rx="14" fill="#080D18" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+
+  <!-- Window Header -->
+  <path d="M 25,39 A 14,14 0 0,1 39,25 L 921,25 A 14,14 0 0,1 935,39 L 935,68 L 25,68 Z" fill="#0F1626" />
+  <line x1="25" y1="68" x2="935" y2="68" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <!-- Traffic Dots -->
+  <circle cx="50" cy="46" r="6" fill="#ff5f57" />
+  <circle cx="70" cy="46" r="6" fill="#febc2e" />
+  <circle cx="90" cy="46" r="6" fill="#28c840" />
+
+  <!-- Window Title -->
+  <text x="480" y="51" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0.05em">
+    verocut-studio — Pipeline de Renderização Local WebCodecs + WebGPU + Workers
+  </text>
+
+  <!-- Top Banner: Zero-Cloud Privacy Guarantee -->
+  <g transform="translate(45, 80)">
+    <rect width="870" height="44" rx="8" fill="rgba(16, 185, 129, 0.08)" stroke="rgba(16, 185, 129, 0.28)" stroke-width="1" />
+    <circle cx="28" cy="22" r="10" fill="rgba(16, 185, 129, 0.2)" />
+    <text x="28" y="26" fill="#34D399" font-family="'Inter', sans-serif" font-size="11" font-weight="900" text-anchor="middle">✓</text>
+    <text x="48" y="26" fill="#E2E8F0" font-family="'Inter', sans-serif" font-size="11" font-weight="700">
+      RENDERIZAÇÃO 100% LOCAL NO NAVEGADOR OU DESKTOP:
+    </text>
+    <text x="415" y="26" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">
+      0 bytes enviados à nuvem · Aceleração de GPU nativa via WebGPU · Privacidade absoluta
+    </text>
+  </g>
+
+  <!-- Step Flow Pipeline (4 Horizontal Stages) -->
+  <g transform="translate(45, 136)">
+    <!-- Stage 1: Decode & Demux -->
+    <g transform="translate(0, 0)">
+      <rect width="195" height="150" rx="10" fill="url(#rpCardGrad)" stroke="rgba(0, 229, 255, 0.3)" stroke-width="1" />
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 185,0 A 10,10 0 0,1 195,10 L 195,34 L 0,34 Z" fill="rgba(0, 229, 255, 0.1)" />
+      <text x="12" y="22" fill="#00E5FF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">01. DECODE HARDWARE</text>
+      <text x="14" y="58" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">WebCodecs VideoDecoder</text>
+      <text x="14" y="78" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">Descompactação direta de frames NV12/RGBA na VRAM da GPU.</text>
+      <rect x="14" y="108" width="167" height="26" rx="5" fill="#040711" stroke="rgba(255,255,255,0.06)" />
+      <text x="97" y="125" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">4K 60fps Zero-Copy</text>
+    </g>
+
+    <!-- Connector 1 -> 2 -->
+    <g transform="translate(195, 70)">
+      <line x1="5" y1="5" x2="25" y2="5" stroke="rgba(0, 229, 255, 0.4)" stroke-width="2" stroke-dasharray="3,3" />
+      <g class="anim-flow">
+        <circle cx="8" cy="5" r="3" fill="#00E5FF" filter="url(#rpGlow)" />
+      </g>
+    </g>
+
+    <!-- Stage 2: WebGPU Shaders -->
+    <g transform="translate(225, 0)">
+      <rect width="195" height="150" rx="10" fill="url(#rpCardGrad)" stroke="rgba(139, 92, 246, 0.3)" stroke-width="1" />
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 185,0 A 10,10 0 0,1 195,10 L 195,34 L 0,34 Z" fill="rgba(139, 92, 246, 0.1)" />
+      <text x="12" y="22" fill="#A78BFA" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">02. COMPOSITING WGSL</text>
+      <text x="14" y="58" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">WebGPU RenderPass</text>
+      <text x="14" y="78" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">Color grading 3D LUT, blend multipista, transformações e efeitos.</text>
+      <rect x="14" y="108" width="167" height="26" rx="5" fill="#040711" stroke="rgba(255,255,255,0.06)" />
+      <text x="97" y="125" fill="#C084FC" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">ACEScg Pipeline 32-bit</text>
+    </g>
+
+    <!-- Connector 2 -> 3 -->
+    <g transform="translate(420, 70)">
+      <line x1="5" y1="5" x2="25" y2="5" stroke="rgba(139, 92, 246, 0.4)" stroke-width="2" stroke-dasharray="3,3" />
+      <g class="anim-flow">
+        <circle cx="8" cy="5" r="3" fill="#A78BFA" filter="url(#rpGlow)" />
+      </g>
+    </g>
+
+    <!-- Stage 3: Audio Mastering & LUFS -->
+    <g transform="translate(450, 0)">
+      <rect width="195" height="150" rx="10" fill="url(#rpCardGrad)" stroke="rgba(245, 158, 11, 0.3)" stroke-width="1" />
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 185,0 A 10,10 0 0,1 195,10 L 195,34 L 0,34 Z" fill="rgba(245, 158, 11, 0.1)" />
+      <text x="12" y="22" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">03. EBU R128 MASTER</text>
+      <text x="14" y="58" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">AudioBuffer Resampler</text>
+      <!-- Dynamic LUFS meter bar -->
+      <g transform="translate(14, 76)">
+        <rect width="167" height="14" rx="3" fill="#050812" stroke="rgba(255,255,255,0.06)" />
+        <g class="anim-lufs">
+          <rect width="140" height="14" rx="3" fill="url(#barGrad)" />
+        </g>
+        <line x1="126" y1="-2" x2="126" y2="16" stroke="#EF4444" stroke-width="1.5" />
+      </g>
+      <rect x="14" y="108" width="167" height="26" rx="5" fill="#040711" stroke="rgba(255,255,255,0.06)" />
+      <text x="97" y="125" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">-14.0 LUFS / -1.0 dBTP</text>
+    </g>
+
+    <!-- Connector 3 -> 4 -->
+    <g transform="translate(645, 70)">
+      <line x1="5" y1="5" x2="25" y2="5" stroke="rgba(16, 185, 129, 0.4)" stroke-width="2" stroke-dasharray="3,3" />
+      <g class="anim-flow">
+        <circle cx="8" cy="5" r="3" fill="#10B981" filter="url(#rpGlow)" />
+      </g>
+    </g>
+
+    <!-- Stage 4: Output Muxing -->
+    <g transform="translate(675, 0)">
+      <rect width="195" height="150" rx="10" fill="url(#rpCardGrad)" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1" />
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 185,0 A 10,10 0 0,1 195,10 L 195,34 L 0,34 Z" fill="rgba(16, 185, 129, 0.1)" />
+      <text x="12" y="22" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">04. MUXING &amp; DISK</text>
+      <text x="14" y="58" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">File System Access API</text>
+      <text x="14" y="78" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">Exportação em MP4/MKV direto no disco sem consumir RAM.</text>
+      <rect x="14" y="108" width="167" height="26" rx="5" fill="#040711" stroke="rgba(255,255,255,0.06)" />
+      <text x="97" y="125" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">Stream WritableFile</text>
+    </g>
+  </g>
+
+  <!-- Parallel Export Workers Section (Chunks 1..4) -->
+  <g transform="translate(45, 302)">
+    <rect width="870" height="188" rx="12" fill="url(#rpCardGrad)" stroke="rgba(148, 163, 184, 0.16)" stroke-width="1" />
+    <path d="M 0,12 A 12,12 0 0,1 12,0 L 858,0 A 12,12 0 0,1 870,12 L 870,36 L 0,36 Z" fill="rgba(255,255,255,0.03)" />
+    
+    <text x="18" y="23" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">PARALLEL CHUNK EXPORT (4 WORKERS ATIVOS EM PARALELO)</text>
+    <text x="730" y="23" fill="#00E5FF" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">Throughput: 142 FPS</text>
+
+    <!-- Worker 1 -->
+    <g transform="translate(18, 48)">
+      <rect width="195" height="122" rx="8" fill="#060A14" stroke="rgba(0, 229, 255, 0.25)" stroke-width="1" />
+      <text x="12" y="20" fill="#00E5FF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">WORKER #1</text>
+      <text x="12" y="36" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8">Frames 0000 - 1500 (Chunk A)</text>
+      <g transform="translate(12, 48)">
+        <rect width="171" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+        <rect height="10" rx="4" fill="#00E5FF" class="anim-bar-1" />
+      </g>
+      <text x="12" y="80" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="9">Codec: H.264 High@5.2</text>
+      <text x="12" y="98" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8">Status: 38 FPS · Ativo</text>
+    </g>
+
+    <!-- Worker 2 -->
+    <g transform="translate(228, 48)">
+      <rect width="195" height="122" rx="8" fill="#060A14" stroke="rgba(139, 92, 246, 0.25)" stroke-width="1" />
+      <text x="12" y="20" fill="#A78BFA" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">WORKER #2</text>
+      <text x="12" y="36" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8">Frames 1501 - 3000 (Chunk B)</text>
+      <g transform="translate(12, 48)">
+        <rect width="171" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+        <rect height="10" rx="4" fill="#8B5CF6" class="anim-bar-2" />
+      </g>
+      <text x="12" y="80" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="9">Codec: H.264 High@5.2</text>
+      <text x="12" y="98" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8">Status: 36 FPS · Ativo</text>
+    </g>
+
+    <!-- Worker 3 -->
+    <g transform="translate(438, 48)">
+      <rect width="195" height="122" rx="8" fill="#060A14" stroke="rgba(245, 158, 11, 0.25)" stroke-width="1" />
+      <text x="12" y="20" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">WORKER #3</text>
+      <text x="12" y="36" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8">Frames 3001 - 4500 (Chunk C)</text>
+      <g transform="translate(12, 48)">
+        <rect width="171" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+        <rect height="10" rx="4" fill="#F59E0B" class="anim-bar-3" />
+      </g>
+      <text x="12" y="80" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="9">Codec: H.264 High@5.2</text>
+      <text x="12" y="98" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8">Status: 35 FPS · Ativo</text>
+    </g>
+
+    <!-- Worker 4 -->
+    <g transform="translate(648, 48)">
+      <rect width="195" height="122" rx="8" fill="#060A14" stroke="rgba(16, 185, 129, 0.25)" stroke-width="1" />
+      <text x="12" y="20" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">WORKER #4</text>
+      <text x="12" y="36" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8">Frames 4501 - 6000 (Chunk D)</text>
+      <g transform="translate(12, 48)">
+        <rect width="171" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+        <rect height="10" rx="4" fill="#10B981" class="anim-bar-4" />
+      </g>
+      <text x="12" y="80" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="9">Codec: H.264 High@5.2</text>
+      <text x="12" y="98" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8">Status: 33 FPS · Ativo</text>
+    </g>
+  </g>
+</svg>

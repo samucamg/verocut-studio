@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <radialGradient id="tlBgGlow" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#0c162d" />
+      <stop offset="60%" stop-color="#060912" />
+      <stop offset="100%" stop-color="#020408" />
+    </radialGradient>
+    <linearGradient id="tlCyanPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="tlCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(18, 26, 46, 0.88)" />
+      <stop offset="100%" stop-color="rgba(10, 15, 28, 0.96)" />
+    </linearGradient>
+    <linearGradient id="v2Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#D946EF" />
+    </linearGradient>
+    <linearGradient id="v1Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#00E5FF" />
+    </linearGradient>
+    <linearGradient id="txtGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    <linearGradient id="a1Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <filter id="tlGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes sweepPlayhead {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(470px); }
+    }
+    @keyframes pulseAudioWave {
+      0%, 100% { opacity: 0.85; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.18); }
+    }
+    @keyframes keyframeGlow {
+      0%, 100% { filter: drop-shadow(0 0 3px #FBBF24); }
+      50% { filter: drop-shadow(0 0 8px #F59E0B); }
+    }
+    @keyframes liveRecordDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .anim-playhead { animation: sweepPlayhead 6s linear infinite; }
+    .anim-wave { animation: pulseAudioWave 1.8s ease-in-out infinite; transform-origin: 350px 390px; }
+    .anim-kf { animation: keyframeGlow 2.5s ease-in-out infinite; }
+    .live-dot { animation: liveRecordDot 1.4s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-playhead, .anim-wave, .anim-kf, .live-dot { animation: none !important; }
+    }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="540" fill="url(#tlBgGlow)" />
+
+  <!-- macOS Window Frame -->
+  <rect x="25" y="25" width="910" height="490" rx="14" fill="#080D18" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+
+  <!-- Window Header -->
+  <path d="M 25,39 A 14,14 0 0,1 39,25 L 921,25 A 14,14 0 0,1 935,39 L 935,68 L 25,68 Z" fill="#0F1626" />
+  <line x1="25" y1="68" x2="935" y2="68" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <!-- Traffic Dots -->
+  <circle cx="50" cy="46" r="6" fill="#ff5f57" />
+  <circle cx="70" cy="46" r="6" fill="#febc2e" />
+  <circle cx="90" cy="46" r="6" fill="#28c840" />
+
+  <!-- Title & App Meta -->
+  <text x="480" y="51" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="0.05em">
+    verocut-studio — Timeline Multipista 4K &amp; Keyframes (WebCodecs + WebGPU)
+  </text>
+  <rect x="800" y="38" width="112" height="18" rx="4" fill="#060912" stroke="rgba(0,229,255,0.3)" stroke-width="1" />
+  <circle cx="810" cy="47" r="3.5" fill="#10B981" class="live-dot" />
+  <text x="860" y="50" fill="#00E5FF" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">60 FPS · 0-DROP</text>
+
+  <!-- Top Toolbar -->
+  <g transform="translate(45, 80)">
+    <rect width="870" height="36" rx="8" fill="rgba(15, 23, 42, 0.7)" stroke="rgba(255,255,255,0.06)" />
+    <!-- Tool buttons -->
+    <rect x="10" y="6" width="60" height="24" rx="5" fill="rgba(0, 229, 255, 0.15)" stroke="rgba(0,229,255,0.4)" stroke-width="1" />
+    <text x="40" y="22" fill="#00E5FF" font-family="'Inter', sans-serif" font-size="10" font-weight="700" text-anchor="middle">✂ SELEC</text>
+
+    <rect x="76" y="6" width="56" height="24" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+    <text x="104" y="22" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="10" font-weight="600" text-anchor="middle">SPLIT (S)</text>
+
+    <rect x="138" y="6" width="70" height="24" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+    <text x="173" y="22" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="10" font-weight="600" text-anchor="middle">RIPPLE (B)</text>
+
+    <rect x="214" y="6" width="74" height="24" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+    <text x="251" y="22" fill="#CBD5E1" font-family="'Inter', sans-serif" font-size="10" font-weight="600" text-anchor="middle">MAGNET (N)</text>
+
+    <!-- Timecode Box -->
+    <rect x="365" y="5" width="160" height="26" rx="6" fill="#040711" stroke="rgba(0,229,255,0.25)" stroke-width="1" />
+    <text x="445" y="22" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="0.08em">00:01:24:18</text>
+
+    <!-- Zoom controls & Audio meters info -->
+    <text x="730" y="22" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="10">ZOOM: 100%</text>
+    <rect x="800" y="8" width="60" height="20" rx="4" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.3)" />
+    <text x="830" y="22" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">-14.2 LUFS</text>
+  </g>
+
+  <!-- Left: Media Inspector / Monitor Preview Card -->
+  <g transform="translate(45, 128)">
+    <rect width="250" height="365" rx="10" fill="url(#tlCardGrad)" stroke="rgba(148, 163, 184, 0.18)" stroke-width="1" />
+    <path d="M 0,10 A 10,10 0 0,1 10,0 L 240,0 A 10,10 0 0,1 250,10 L 250,36 L 0,36 Z" fill="rgba(255,255,255,0.04)" />
+    <text x="14" y="23" fill="#F8FAFC" font-family="'Inter', sans-serif" font-size="11" font-weight="700">CANVAS MONITOR 4K</text>
+    <rect x="180" y="10" width="58" height="16" rx="3" fill="#060912" />
+    <text x="209" y="22" fill="#00E5FF" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" text-anchor="middle">WebGPU</text>
+
+    <!-- Screen Preview -->
+    <rect x="14" y="48" width="222" height="126" rx="6" fill="#03060C" stroke="rgba(255,255,255,0.08)" />
+    <circle cx="125" cy="111" r="28" fill="rgba(0, 229, 255, 0.1)" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="4,4" />
+    <polygon points="120,100 135,111 120,122" fill="#00E5FF" />
+    <text x="125" y="160" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">3840×2160 · Rec.709 · sRGB</text>
+
+    <!-- Properties Inspector -->
+    <text x="14" y="196" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="10" font-weight="700">PROPRIEDADES DO CLIP ATIVO</text>
+
+    <g transform="translate(14, 208)">
+      <rect width="222" height="30" rx="5" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.05)" />
+      <text x="10" y="19" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">Opacidade / Blend</text>
+      <text x="210" y="19" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="end">100% · Normal</text>
+    </g>
+
+    <g transform="translate(14, 244)">
+      <rect width="222" height="30" rx="5" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.05)" />
+      <text x="10" y="19" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">Posição X/Y Keyframe</text>
+      <text x="210" y="19" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="end">[0.0, 0.0] ◆</text>
+    </g>
+
+    <g transform="translate(14, 280)">
+      <rect width="222" height="30" rx="5" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.05)" />
+      <text x="10" y="19" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">Color Grading LUT</text>
+      <text x="210" y="19" fill="#A78BFA" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="end">TealOrange.cube</text>
+    </g>
+
+    <!-- Keyframe status badge -->
+    <rect x="14" y="322" width="222" height="30" rx="6" fill="rgba(245, 158, 11, 0.1)" stroke="rgba(245, 158, 11, 0.3)" />
+    <text x="125" y="341" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">Bezier Interpolation: Smooth</text>
+  </g>
+
+  <!-- Right: Multi-track Timeline Area -->
+  <g transform="translate(308, 128)">
+    <rect width="607" height="365" rx="10" fill="url(#tlCardGrad)" stroke="rgba(148, 163, 184, 0.18)" stroke-width="1" />
+
+    <!-- Timeline Ruler -->
+    <g transform="translate(0, 0)">
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 597,0 A 10,10 0 0,1 607,10 L 607,32 L 0,32 Z" fill="rgba(10, 16, 30, 0.9)" />
+      <line x1="0" y1="32" x2="607" y2="32" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+      <!-- Ruler Marks -->
+      <line x1="100" y1="20" x2="100" y2="32" stroke="rgba(255,255,255,0.3)" />
+      <text x="100" y="16" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">00:00:10</text>
+
+      <line x1="200" y1="20" x2="200" y2="32" stroke="rgba(255,255,255,0.3)" />
+      <text x="200" y="16" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">00:00:20</text>
+
+      <line x1="300" y1="20" x2="300" y2="32" stroke="rgba(255,255,255,0.3)" />
+      <text x="300" y="16" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">00:00:30</text>
+
+      <line x1="400" y1="20" x2="400" y2="32" stroke="rgba(255,255,255,0.3)" />
+      <text x="400" y="16" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">00:00:40</text>
+
+      <line x1="500" y1="20" x2="500" y2="32" stroke="rgba(255,255,255,0.3)" />
+      <text x="500" y="16" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">00:00:50</text>
+    </g>
+
+    <!-- Track V2 (Overlay / Shaders) -->
+    <g transform="translate(10, 42)">
+      <rect width="90" height="66" rx="5" fill="#0C1222" stroke="rgba(139, 92, 246, 0.4)" stroke-width="1" />
+      <text x="12" y="24" fill="#A78BFA" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">V2</text>
+      <text x="12" y="42" fill="#64748B" font-family="'Inter', sans-serif" font-size="8">Overlay FX</text>
+      <text x="12" y="56" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="7">WebGPU</text>
+
+      <!-- Clip 1 on V2 -->
+      <g transform="translate(105, 4)">
+        <rect width="180" height="58" rx="6" fill="url(#v2Grad)" opacity="0.9" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+        <text x="12" y="22" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="9" font-weight="700">B-Roll_Aero_Drone.mp4</text>
+        <text x="12" y="38" fill="rgba(255,255,255,0.8)" font-family="'JetBrains Mono', monospace" font-size="8">Shader Glow + Vignette</text>
+        <!-- Keyframe diamonds -->
+        <polygon points="50,48 55,43 60,48 55,53" fill="#FBBF24" class="anim-kf" />
+        <polygon points="130,48 135,43 140,48 135,53" fill="#FBBF24" class="anim-kf" />
+      </g>
+    </g>
+
+    <!-- Track V1 (Main Video 4K) -->
+    <g transform="translate(10, 116)">
+      <rect width="90" height="74" rx="5" fill="#0C1222" stroke="rgba(0, 229, 255, 0.4)" stroke-width="1" />
+      <text x="12" y="26" fill="#00E5FF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">V1</text>
+      <text x="12" y="46" fill="#64748B" font-family="'Inter', sans-serif" font-size="8">Vídeo Principal</text>
+      <text x="12" y="62" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="7">WebCodecs</text>
+
+      <!-- Clip 1 on V1 -->
+      <g transform="translate(105, 4)">
+        <rect width="210" height="66" rx="6" fill="url(#v1Grad)" opacity="0.88" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+        <text x="12" y="24" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="10" font-weight="700">Camera_A_Take01_4K.mov</text>
+        <text x="12" y="42" fill="#060912" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">3840×2160 · 59.94 fps</text>
+        <!-- Keyframe diamonds -->
+        <polygon points="80,54 85,49 90,54 85,59" fill="#FBBF24" class="anim-kf" />
+      </g>
+
+      <!-- Clip 2 on V1 -->
+      <g transform="translate(322, 4)">
+        <rect width="165" height="66" rx="6" fill="url(#v1Grad)" opacity="0.88" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+        <text x="12" y="24" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="10" font-weight="700">Camera_B_CloseUp.mp4</text>
+        <text x="12" y="42" fill="#060912" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Cross-Dissolve 12f</text>
+      </g>
+    </g>
+
+    <!-- Track TXT (IA Dynamic Subtitles) -->
+    <g transform="translate(10, 198)">
+      <rect width="90" height="60" rx="5" fill="#0C1222" stroke="rgba(245, 158, 11, 0.4)" stroke-width="1" />
+      <text x="12" y="24" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">TXT</text>
+      <text x="12" y="42" fill="#64748B" font-family="'Inter', sans-serif" font-size="8">Legendas IA</text>
+      <text x="12" y="54" fill="#F59E0B" font-family="'JetBrains Mono', monospace" font-size="7">Whisper Groq</text>
+
+      <!-- Subtitle Clipa -->
+      <g transform="translate(105, 4)">
+        <rect width="115" height="52" rx="6" fill="url(#txtGrad)" opacity="0.9" />
+        <text x="10" y="22" fill="#060912" font-family="'Inter', sans-serif" font-size="9" font-weight="800">"Bem-vindo ao..."</text>
+        <text x="10" y="38" fill="#451A03" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700">0.00s - 3.80s</text>
+      </g>
+      <g transform="translate(226, 4)">
+        <rect width="135" height="52" rx="6" fill="url(#txtGrad)" opacity="0.9" />
+        <text x="10" y="22" fill="#060912" font-family="'Inter', sans-serif" font-size="9" font-weight="800">"...VeroCut Studio!"</text>
+        <text x="10" y="38" fill="#451A03" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700">3.80s - 8.20s</text>
+      </g>
+      <g transform="translate(367, 4)">
+        <rect width="120" height="52" rx="6" fill="url(#txtGrad)" opacity="0.9" />
+        <text x="10" y="22" fill="#060912" font-family="'Inter', sans-serif" font-size="9" font-weight="800">"Render local 4K"</text>
+        <text x="10" y="38" fill="#451A03" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700">8.20s - 12.1s</text>
+      </g>
+    </g>
+
+    <!-- Track A1 (Audio Master / Waveform) -->
+    <g transform="translate(10, 266)">
+      <rect width="90" height="74" rx="5" fill="#0C1222" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1" />
+      <text x="12" y="26" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">A1</text>
+      <text x="12" y="46" fill="#64748B" font-family="'Inter', sans-serif" font-size="8">Master Áudio</text>
+      <text x="12" y="62" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="7">-14 LUFS EBU</text>
+
+      <!-- Waveform Clip on A1 -->
+      <g transform="translate(105, 4)">
+        <rect width="382" height="66" rx="6" fill="url(#a1Grad)" opacity="0.85" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+        <text x="12" y="20" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="9" font-weight="700">Mic_Host_Normalized_48kHz.wav</text>
+
+        <!-- Waveform lines inside A1 -->
+        <g class="anim-wave">
+          <path d="M 12,46 L 20,34 L 28,52 L 36,30 L 44,56 L 52,38 L 60,50 L 68,32 L 76,54 L 84,36 L 92,48 L 100,32 L 108,54 L 116,36 L 124,50 L 132,30 L 140,56 L 148,34 L 156,52 L 164,36 L 172,48 L 180,30 L 188,54 L 196,34 L 204,50 L 212,32 L 220,56 L 228,36 L 236,52 L 244,34 L 252,50 L 260,32 L 268,54 L 276,36 L 284,50 L 292,34 L 300,52 L 308,30 L 316,54 L 324,36 L 332,50 L 340,32 L 348,52 L 356,36 L 364,48 L 372,46"
+                stroke="#060912" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+    </g>
+
+    <!-- SWEEPING PLAYHEAD (Safely nested for XML & CSS animation) -->
+    <g transform="translate(115, 10)">
+      <g class="anim-playhead">
+        <!-- Playhead Top Needle Head -->
+        <polygon points="-8,0 8,0 8,14 0,22 -8,14" fill="#EF4444" filter="url(#tlGlow)" />
+        <polygon points="-6,2 6,2 6,12 0,18 -6,12" fill="#F87171" />
+        <line x1="0" y1="22" x2="0" y2="340" stroke="#EF4444" stroke-width="2" />
+        <line x1="0" y1="22" x2="0" y2="340" stroke="#00E5FF" stroke-width="0.8" opacity="0.8" />
+      </g>
+    </g>
+
+  </g>
+</svg>
